@@ -36,7 +36,7 @@
         <a class="btn solid" href="https://github.com/Aedn-Technologies/aedn-analytics/releases/latest" target="_blank" rel="noopener">Download</a>
         <a class="btn" href="https://github.com/Aedn-Technologies/aedn-analytics" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Source code</a>
       </div>
-      <p class="small muted" style="margin-top:1.2rem" id="latest">Free and open source under the GNU AGPL-3.0.</p>
+      <p class="small muted" style="margin-top:1.2rem" id="latest">Free and open source under the GNU AGPL-3.0, provided as is, without warranty.</p>
     </div>
     <div class="shot"><img src="images/analytics/banner.svg" alt="The Aedn Analytics Control Panel for a demo hotel" width="1150" height="938"></div>
   </div>
@@ -88,10 +88,22 @@
   <div class="wrap">
     <div class="head"><h2>What you need</h2></div>
     <dl class="specs">
-      <dt>OPERA</dt><dd>OPERA PMS 5.x on-premises with database access (Oracle 11.2 or later; proven on 12.2). OPERA Cloud is not supported.</dd>
+      <dt>OPERA</dt><dd>OPERA PMS on-premises with database access. Tested on OPERA PMS 5.6.19.6 with Oracle Database 12.2 (designed for Oracle 11.2 and later). OPERA Cloud is not supported.</dd>
       <dt>Server</dt><dd>Windows Server 2019 or later, or Windows 10/11, 64-bit. 4 cores, 16 GB memory, 100 GB free disk.</dd>
       <dt>Access</dt><dd>A read-only database account, created by your DBA with the included kit. Check that this is allowed under your OPERA licence and support terms.</dd>
-      <dt>Licence</dt><dd>GNU AGPL-3.0: free to use and change. If you distribute it or offer it as a hosted service, share your source under the same licence.</dd>
+      <dt>Licence</dt><dd>GNU AGPL-3.0: free to use and change, provided as is, without warranty of any kind; you use it at your own risk. If you distribute it or offer it as a hosted service, share your source under the same licence. Paid installation and support are available separately.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap">
+    <div class="head"><h2>Resources</h2>
+      <p>For managers, owners and IT: read before you install, or share with whoever needs to approve it.</p></div>
+    <dl class="features three">
+      <div><dt><a href="assets/docs/aedn-analytics-product-overview.pdf">Product overview (slides)</a></dt><dd>What it does, how it stays safe, and what it needs, in 11 slides. PDF, 0.4 MB.</dd></div>
+      <div><dt><a href="assets/docs/aedn-analytics-overview.pdf">Overview for decision makers</a></dt><dd>Architecture, security, set-up and support in detail. PDF, 1.5 MB.</dd></div>
+      <div><dt><a href="assets/docs/aedn-analytics-report-catalogue.pdf">Report catalogue</a></dt><dd>All 74 reports by department, with their sources and who may open them. PDF, 0.1 MB.</dd></div>
     </dl>
   </div>
 </section>
@@ -114,7 +126,7 @@ fetch("https://api.github.com/repos/Aedn-Technologies/aedn-analytics/releases/la
   .then(function (j) {
     if (!j || !j.tag_name) return;
     var d = new Date(j.published_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
-    document.getElementById("latest").textContent = "Version " + j.tag_name.replace(/^v/, "") + ", released " + d + ". Free and open source under the GNU AGPL-3.0.";
+    document.getElementById("latest").textContent = "Version " + j.tag_name.replace(/^v/, "") + ", released " + d + ". Free and open source under the GNU AGPL-3.0, provided as is, without warranty.";
   }).catch(function () {});
 </script>
 </main>
