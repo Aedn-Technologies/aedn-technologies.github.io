@@ -121,7 +121,7 @@
 </section>
 
 <script>
-fetch("https://api.github.com/repos/Aedn-Technologies/aedn-analytics/releases/latest")
+fetch("https://api.github.com/repos/Aedn-Technologies/aedn-analytics/releases/latest", { cache: "no-store" })
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (j) {
     if (!j || !j.tag_name) return;
